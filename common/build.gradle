@@ -1,0 +1,17 @@
+architectury {
+    common rootProject.enabled_platforms.split(',')
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/ribbits.accesswidener")
+}
+
+dependencies {
+    // We depend on Fabric Loader here to use the Fabric @Environment annotations,
+    // which get remapped to the correct annotations on each platform.
+    // Do NOT use other classes from Fabric Loader.
+    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    modImplementation "software.bernie.geckolib:geckolib-common-1.21.11:$rootProject.geckolib_version"
+    modApi files("../libs/cloth-config-21.11.153-fabric.jar")
+    modCompileOnly files("../libs/YungsApi-1.21.11-Unofficial.jar")
+}
